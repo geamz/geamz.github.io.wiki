@@ -84,7 +84,7 @@
 : yo :: ya -> n'i -> (ya yo n'i) りんごとバナナ
 
 ;付帯 :: 文 -> 文 -> 文
-: jlu_i :: (byoa pitl) -> (simhital ya) -> jlu byoa pitl i simhital ya りんごが赤く光る
+: jlu_i :: (byua pitl) -> (simhital ya) -> jlu byua pitl i simhital ya りんごが赤く光る
 ;接続 :: 文 -> 文 -> 文
 : berav :: (honu byal myee) -> (kcalniz ya) -> (honu byal myee berav, kcalniz ya.) 私が食べたから、リンゴはない
 ;主観接続 :: 文 -> 文 -> 文
