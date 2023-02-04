@@ -125,6 +125,31 @@
 ya byaen lil mo n'ga yitam, mo umli byaenol myee mno.<br>
 あなたがりんごを食べたいなら、私があなたに食べさせてあげよう。<br>
 <br>
+<br>
+;ya　名詞
+: りんご
+;bya 他動
+: $1を食べる
+;en en
+: (不定詞化)
+;li 助動
+: $1したい
+;l l
+: (動詞句化)
+;mo 名詞
+: あなた
+;n'ga 法
+: (条件法)
+;yitam 主観接続
+: (順接)
+;um 接続 > 他動詞
+: $1に対する
+;_-i 付帯修飾(接頭辞省略)
+: $1しつつ$2する
+;eno eno
+: $1させる
+;mno 法
+: (意志・勧誘)
 
 bya :: ya -> (ya bya) <br>
 en  :: (ya bya) -> (ya byaen)<br>
