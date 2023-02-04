@@ -161,7 +161,7 @@ n'ga :: (ya byaen lil mo) -> (ya byaen lil mo n'ga)<br>
 <br>
 um  :: mo -> (mo um)<br>
 l   :: (mo um) -> (mo uml)<br>
-_   :: (mo uml) -> (mo uml)<br>
+(mo uml)  :: _ -> (mo uml)<br>
 <br>
 eno :: bya -> byaeno<br>
 _   :: byaeno -> byaeno<br>
