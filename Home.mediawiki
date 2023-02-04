@@ -1,4 +1,4 @@
 ```haskell
-main = putStrLn "hello, world"
+main = putStrLn "Welcome to the geamzwa language wiki!"
 main :: IO ()
 ```
