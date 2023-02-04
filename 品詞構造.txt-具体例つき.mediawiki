@@ -166,7 +166,7 @@ _   :: (mo uml) -> (mo uml)<br>
 eno :: bya -> byaeno<br>
 _   :: byaeno -> byaeno<br>
 l   :: byaeno -> byaenol<br>
-myee:: byaenol -> (byaenol myee)<br>
+byaenol :: myee -> (byaenol myee)<br>
 mno :: (byaenol myee) -> (byaenol myee mno)<br>
 <br>
 _-i :: (mo uml) -> (byaenol myee mno) -> (mo umli byaenol myee mno)<br>
