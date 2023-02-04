@@ -76,8 +76,8 @@ eno :: 幹 -> 幹  -- eno :: likn -> likn'eno | 生きさせる
 
 名詞 + 名詞 ~ $1 ⊂ $2 : 名詞 ? (動詞句 $ 名詞) 
 {-
- - is + agio ~ ( is ⊂ agio ) : (is'agio) 南北が北
- - is + ya   ~ ( is ⊄ ya   ) ? (is ya)   りんごは北だ
+ - is + agio ~ ( is ⊂ agio ) : (is'agio) | 南北が北
+ - is + ya   ~ ( is ⊄ ya   ) ? (is $ ya)　　| りんごは北だ
  -}
 
 {
