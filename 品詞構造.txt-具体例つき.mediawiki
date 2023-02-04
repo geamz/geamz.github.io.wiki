@@ -42,7 +42,7 @@
 
 ;名詞 + 名詞 ~ $1 ⊂ $2 : 名詞 ? (動詞句 $ 名詞) 
 : is + agio ~ ( is ⊂ agio ) : (is'agio) 南北が北
-: is + ya   ~ ( is ⊄ ya   ) ? (is ya)   りんごは北だ
+: is + ya   ~ ( is ⊄ ya   ) ? (is $ ya)   りんごは北だ
 
 {
     軸名詞 ⊂ 普通名詞 = False
