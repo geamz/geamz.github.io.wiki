@@ -1,4 +1,4 @@
 ```haskell
-main :: IO ()
 main = putStrLn "hello, world"
+main :: IO ()
 ```
