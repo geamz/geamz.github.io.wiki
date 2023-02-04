@@ -1,0 +1,185 @@
+# 品詞構造
+
+---
+
+## 書式
+
+### 語
+
+```haskell
+A + B          -- AとBがともに用いられたセット(2語としてカウント).
+$1             -- (+を使うとき)1つ目の語.
+$2             -- (+を使うとき)2つ目の語.
+A * B          -- 補足として, AはBということである.
+a              -- 任意の語.
+A $ B          -- 関数AにBを代入(右結合) Rem. Haskellとは異なる.
+A [B]          -- Bが成り立つA.
+_              -- 省略.
+```
+
+### 関係
+
+```
+A :: B         -- AはBと定義される.
+A > B          -- AはBに転換する可能性がある.
+A ~ Q : B ? C  -- Aは,条件Qが真ならB, 偽ならC.
+A /            -- Aは遊離である.
+A # B          -- AはBという集合.
+```
+
+### 説明
+
+```
+A -> B         -- 始域A, 終域Bの写像(Haskellと同じ).
+A | B          -- AとBを要素に持つ集合.
+```
+
+### 真偽定義
+
+```
+{}             -- フィールド.
+True           -- 真.
+False          -- 偽.
+^              -- 場合による.
+```
+
+---
+
+## 構造
+
+---
+```haskell
+属動 :: 名詞 -> 幹  -- pit :: byua -> (byua pit) | 赤色だ
+他動 :: 名詞 -> 幹  -- bya :: ya -> (ya bya) | りんごを食べる
+自動 :: 幹  -- likn :: likn | 生きる
+名詞 > 不定詞  -- byua > byua | 赤色であること
+en :: 幹 -> 不定詞  -- en :: likn -> liknen | 生きること
+助動 :: 不定詞 -> 幹  -- pu :: liknen -> (liknen pu) | 生きられる
+l :: 幹 -> 動詞句  -- l :: likn -> liknl | 生きる
+動詞句 :: 名詞 -> 文  -- liknl :: myee -> (liknl myee) | 私は生きる
+
+os + ' :: 動詞句 -> 名詞 -> 文  -- os + ' :: likn -> mo -> (os likn' mo) | あなたは生きろ
+
+wat :: 自動 -> 他動  -- wat :: likn -> likn'wat | 生かす
+yu :: 他動 -> 他動  -- yu :: bya -> byayu | -に食べられる
+eno :: 幹 -> 幹  -- eno :: likn -> likn'eno | 生きさせる
+
+
+指定 :: 名詞 -> 名詞 -> 文  -- eu :: myee -> hyka -> (myee eu hyka) | これが私だ
+
+軸名詞 :: 名詞  -- agio :: agio | 南北軸
+普通名詞 :: 名詞  -- is :: is | 北
+数句 :: 名詞  -- wu :: wu | 大きな値
+
+数値 :: 名詞  -- eto :: eto | 1
+
+
+名詞 + 名詞 ~ $1 ⊂ $2 : 名詞 ? (動詞句 $ 名詞) 
+{-
+ - is + agio ~ ( is ⊂ agio ) : (is'agio) 南北が北
+ - is + ya   ~ ( is ⊄ ya   ) ? (is ya)   りんごは北だ
+ -}
+
+{
+    軸名詞 ⊂ 普通名詞 = False
+    普通名詞 ⊂ 数句 = False
+
+    数句 ⊂ 普通名詞 = ^
+    普通名詞 ⊂ 軸名詞 = ^
+    
+    数値 ⊂ a = ^
+    
+    a ⊂ a = False
+}
+
+大小 + 最上 :: 数句  -- w + amyo :: wamyo | 最も大きな値
+大小 + 原級 :: 数句  -- w + u :: wu | 大きな値
+大小 + 比較 :: 数句 -> 数句  -- w + yov :: eto -> (eto wyov) | 1だけ大きな値
+
+程度 :: 大小 -> 大小  -- likken :: w -> likken'w | とても大
+
+単位 :: 数値 -> 数句  -- mita :: eto -> (eto mita) | 1メートル
+
+文 /  -- myee eu hyka | これが私だ
+
+抽出 :: 文 -> 名詞  -- lin-ik :: (ya byal myee) -> lin ya byal myee 'ik | 私がりんごを食べること
+nani :: 語 -> 語  -- nani :: ya -> naniya | りんご(標的)
+
+修飾 :: 名詞 -> 名詞 -> 名詞  -- 'e :: byua -> ya -> (byua 'e ya) | 赤いリンゴ
+並列 :: 名詞 -> 名詞 -> 名詞  -- yo :: ya -> n'i -> (ya yo n'i) | りんごとバナナ
+
+付帯 :: 文 -> 文 -> 文  -- jlu-i :: (byua pitl) -> (simhital ya) -> jlu byua pitl i simhital ya | りんごが赤く光る
+接続 :: 文 -> 文 -> 文  -- berav :: (honu byal myee) -> (kcalniz ya) -> (honu byal myee berav, kcalniz ya.) | 私が食べたから、リンゴはない
+主観接続 :: 文 -> 文 -> 文 -- nmen :: (honu niz byal myee) -> (kcalniz ya) -> (honu niz byal myee nmen, kcalniz ya.) | 私は食べなかったが、リンゴがない
+
+接続 > 他動  -- berav > berav | ~を理由とする
+
+時制 :: 文 -> 文  -- honu :: (ya byal myee) -> (ya honu byal myee.) | 私はリンゴを食べた
+法 :: 文 -> 文  -- n'ga :: (ya byal mo) -> (ya byal n'ga mo.) | 私がりんごを食べる(条件)
+
+指示 :: 名詞 -> 名詞  -- hy :: ka -> hyka | これ
+
+dn'do :: 名詞 -> 名詞  -- dn'do :: ya -> dn'do-ya | りんごとは何か
+
+好奇 :: 名詞 -> 文  -- cuc :: cuc dn'do-ya? | りんごとは何ですか？
+
+付加 :: a -> a  -- tce-niz :: (ya byal) -> (tce ya byal niz) | りんごを食べない
+ij + 数句 > 付加  -- ij + eto mita > ij_eto mita | 1メートル分
+
+間投 /  -- pnya | やあ /
+
+-- 集合の関係
+
+動詞 # 他動 | 自動 | 属動 | 助動 
+動詞接尾辞 # wat | yu | eno
+動詞語尾 # en | l
+```
+
+---
+
+## 文章例
+
+`ya byaen lil mo n'ga yitam, mo umli byaenol myee mno.`
+
+`あなたがりんごを食べたいなら、私があなたに食べさせてあげよう。`
+
+```haskell
+-- 単語の品詞と日本語訳(作用, 役割)
+
+ya 名詞  -- りんご
+bya 他動  -- $1を食べる
+en 動詞語尾  -- (不定詞化)
+li 助動  -- $1したい
+l 動詞語尾  -- (動詞句化)
+mo 名詞  -- あなた
+n'ga 法  -- (条件法)
+yitam 主観接続  -- (順接)
+um 接続 > 他動詞  -- $1に対する
+_-i 付帯修飾(接頭辞省略)  -- $1しつつ$2する
+eno 動詞接尾辞  -- $1させる
+mno 法  -- (意志・勧誘)
+
+-- 品詞構造
+
+bya :: ya -> (ya bya) 
+en  :: (ya bya) -> (ya byaen)
+li  :: (ya byaen) -> (ya byaen li)
+l   :: (ya byaen li) -> (ya byaen lil)
+
+(ya byaen lil) :: (mo) -> (ya byaen lil mo)
+n'ga :: (ya byaen lil mo) -> (ya byaen lil mo n'ga)
+
+um  :: mo -> (mo um)
+l   :: (mo um) -> (mo uml)
+(mo uml)  :: _ -> (mo uml)
+
+eno :: bya -> byaeno
+_   :: byaeno -> byaeno
+l   :: byaeno -> byaenol
+byaenol :: myee -> (byaenol myee)
+mno :: (byaenol myee) -> (byaenol myee mno)
+
+_-i :: (mo uml) -> (byaenol myee mno) -> (mo umli byaenol myee mno)
+
+yitam :: (ya byaen lil mo n'ga) -> (mo umli byaenol myee mno) -> (ya byaen lil mo n'ga yitam, mo umli byaenol myee mno)
+```
