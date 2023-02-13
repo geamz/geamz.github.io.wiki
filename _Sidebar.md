@@ -14,4 +14,4 @@
 * [3_自動詞](https://github.com/geamz/geamzwa-tools/wiki/3_自動詞)
 * [4_属動詞](https://github.com/geamz/geamzwa-tools/wiki/4_属動詞)
 * [5_助動詞](https://github.com/geamz/geamzwa-tools/wiki/5_助動詞)
-* [5-_練習問題](https://github.com/geamz/geamzwa-tools/wiki/5-_練習問題)
+* [_5_練習問題](https://github.com/geamz/geamzwa-tools/wiki/_5_練習問題)
