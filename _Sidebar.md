@@ -7,7 +7,7 @@
 
 **Bumpo**
 
-* ["0. 主述関係"]("https://github.com/geamz/geamzwa-tools/wiki/0. 主述関係")
+* [0. 主述関係](https://github.com/geamz/geamzwa-tools/wiki/0_主述関係)
 * [1. 動詞文](https://github.com/geamz/geamzwa-tools/wiki/1. 動詞文)
 * [2. 他動詞](https://github.com/geamz/geamzwa-tools/wiki/2. 他動詞)
 * [3. 自動詞](https://github.com/geamz/geamzwa-tools/wiki/3. 自動詞)
